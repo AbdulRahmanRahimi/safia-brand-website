@@ -9,20 +9,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  
-  /* ELITE CINEMATIC LIGHT PALETTE (No Black) */
+
   :root {
-    --bg-base: #FAF7F2;      /* Warm Ivory */
-    --truffle: #3A2E2A;      /* Deep Bronze/Brown for text (High contrast, not black) */
-    --saffron: #C85A47;      /* Vivid Terracotta Accent */
-    --gold: #C29B62;         /* Warm Champagne Gold */
+    --bg-base: #FAF7F2;
+    --truffle: #3A2E2A;
+    --saffron: #C85A47;
+    --gold: #C29B62;
     --glass-bg: rgba(255, 255, 255, 0.45);
     --glass-border: rgba(255, 255, 255, 0.7);
     --glass-shadow: 0 30px 60px rgba(58, 46, 42, 0.06);
   }
 
   html { scroll-behavior: smooth; font-size: 16px; }
-  
+
   body {
     background-color: var(--bg-base);
     color: var(--truffle);
@@ -37,7 +36,6 @@
   ::-webkit-scrollbar-track { background: var(--bg-base); }
   ::-webkit-scrollbar-thumb { background: var(--gold); }
 
-  /* FLUID CINEMATIC LIGHTING (Moving Background) */
   .ambient-light {
     position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
     z-index: -1; overflow: hidden; pointer-events: none;
@@ -55,76 +53,99 @@
     100% { transform: translate(10vw, 15vh) scale(1.2); }
   }
 
-  /* GLASSMORPHISM NAVIGATION */
-  nav { 
-    position: fixed; top: 0; left: 0; right: 0; z-index: 200; 
-    display: flex; align-items: center; justify-content: space-between; 
-    padding: 1.5rem 5rem; 
-    background: rgba(250, 247, 242, 0.6); 
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 5rem;
+    background: rgba(250, 247, 242, 0.6);
     backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
     border-bottom: 1px solid var(--glass-border);
   }
-  .nav-logo { 
-    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; 
-    letter-spacing: 0.25em; color: var(--truffle); text-transform: uppercase; 
-    text-decoration: none; display: flex; flex-direction: column; line-height: 1; 
-  }
-  .nav-logo span { 
-    font-size: 0.5rem; letter-spacing: 0.4em; color: var(--saffron); 
-    text-transform: uppercase; margin-top: 8px; font-family: 'Jost', sans-serif;
-  }
-  .nav-links { display: flex; gap: 3rem; list-style: none; align-items: center; }
-  .nav-links a { 
-    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; 
-    color: var(--truffle); text-decoration: none; font-weight: 500;
-    transition: color 0.4s; 
-  }
-  .nav-links a:hover { color: var(--saffron); }
-  .nav-cta { 
-    padding: 0.8rem 2rem; border: 1px solid var(--gold); 
-    color: var(--saffron) !important; border-radius: 40px;
-    background: rgba(255,255,255,0.2);
-  }
-  .nav-cta:hover { background: var(--saffron); color: #fff !important; border-color: var(--saffron); }
 
-  /* CINEMATIC HERO */
-  .hero { 
-    min-height: 100vh; display: flex; flex-direction: column; 
-    align-items: center; justify-content: center; text-align: center;
-    padding: 8rem 2rem 4rem; position: relative; 
+  .nav-logo {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
   }
-  .hero-eyebrow { 
-    font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; 
+
+  .nav-logo img {
+    display: block;
+    height: 64px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .nav-links { display: flex; gap: 1.2rem; list-style: none; align-items: center; }
+
+  .nav-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--truffle);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    background: transparent;
+    transition: color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .nav-links a:hover {
+    color: #ffffff;
+    background: rgba(200, 90, 71, 0.88);
+    box-shadow: 0 10px 24px rgba(200, 90, 71, 0.22);
+  }
+
+  .nav-cta {
+    padding: 0.85rem 1.9rem;
+    border: 1px solid rgba(200, 90, 71, 0.45);
+    color: var(--saffron) !important;
+    border-radius: 999px;
+    background: rgba(200, 90, 71, 0.14);
+  }
+
+  .nav-cta:hover {
+    color: #ffffff !important;
+    background: rgba(200, 90, 71, 0.96);
+    border-color: rgba(200, 90, 71, 0.96);
+  }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 8rem 2rem 4rem; position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
     color: var(--saffron); margin-bottom: 2rem; font-weight: 500;
     display: flex; align-items: center; gap: 1rem;
   }
   .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--saffron); }
-  .hero-title { 
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 6.5rem); 
-    font-weight: 300; line-height: 1; color: var(--truffle); margin-bottom: 1.5rem; 
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 300; line-height: 1; color: var(--truffle); margin-bottom: 1.5rem;
   }
   .hero-title em { font-style: italic; color: var(--gold); }
-  .hero-sub { 
-    font-size: 1.1rem; line-height: 1.9; color: rgba(58, 46, 42, 0.7); 
-    max-width: 600px; margin: 0 auto 3.5rem; 
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.9; color: rgba(58, 46, 42, 0.7);
+    max-width: 600px; margin: 0 auto 3.5rem;
   }
   .hero-actions { display: flex; gap: 1.5rem; justify-content: center; }
-  
-  .btn-primary { 
-    display: inline-block; padding: 1.2rem 3rem; background: var(--truffle); 
-    color: #fff; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; 
+
+  .btn-primary {
+    display: inline-block; padding: 1.2rem 3rem; background: var(--truffle);
+    color: #fff; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
     text-decoration: none; border-radius: 40px; transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
     box-shadow: 0 15px 30px rgba(58, 46, 42, 0.15);
   }
   .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(58, 46, 42, 0.25); }
 
-  /* FLOATING TRUST BAR */
-  .trust { 
-    display: flex; justify-content: center; gap: 2rem; 
+  .trust {
+    display: flex; justify-content: center; gap: 2rem;
     max-width: 1200px; margin: -3rem auto 6rem; padding: 0 2rem; position: relative; z-index: 10;
   }
-  .trust-item { 
-    flex: 1; text-align: center; background: var(--glass-bg); 
+  .trust-item {
+    flex: 1; text-align: center; background: var(--glass-bg);
     backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border); border-radius: 20px;
     padding: 2.5rem 1rem; box-shadow: var(--glass-shadow);
@@ -132,17 +153,15 @@
   .trust-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--gold); display: block; line-height: 1; margin-bottom: 0.5rem; }
   .trust-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
 
-  /* SECTION TYPOGRAPHY */
   .section-header { text-align: center; margin-bottom: 5rem; max-width: 700px; margin-left: auto; margin-right: auto; }
   .section-label { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1rem; display: block; }
   .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
   .section-title em { font-style: italic; color: var(--gold); }
 
-  /* PRODUCTS - ELITE GLASS CARDS */
   .products { padding: 5rem 5rem 8rem; max-width: 1400px; margin: 0 auto; }
   .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-  
-  .product-card { 
+
+  .product-card {
     background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border); border-radius: 20px;
     padding: 4rem 2.5rem; text-align: center; box-shadow: var(--glass-shadow);
@@ -157,7 +176,6 @@
   .product-card:hover { transform: translateY(-12px); border-color: rgba(200, 90, 71, 0.3); }
   .product-card:hover::before { opacity: 1; }
 
-  /* BESPOKE SVG ICONS */
   .icon-wrapper { position: relative; width: 65px; height: 65px; margin: 0 auto 2.5rem; display: flex; align-items: center; justify-content: center; z-index: 2; }
   .icon-svg { width: 100%; height: 100%; stroke: var(--gold); stroke-width: 1.2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), stroke 0.5s ease; }
   .product-card:hover .icon-svg { transform: scale(1.15); stroke: var(--saffron); }
@@ -166,24 +184,22 @@
   .product-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 1.2rem; position: relative; z-index: 2; }
   .product-desc { font-size: 0.95rem; line-height: 1.8; color: rgba(58, 46, 42, 0.7); position: relative; z-index: 2; }
 
-  /* ASYMMETRIC EDITORIAL ABOUT */
-  .about { 
-    padding: 8rem 5rem; max-width: 1400px; margin: 0 auto; 
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center; 
+  .about {
+    padding: 8rem 5rem; max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center;
   }
-  .about-visual { 
-    position: relative; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; 
+  .about-visual {
+    position: relative; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden;
     box-shadow: 0 30px 60px rgba(58, 46, 42, 0.15); z-index: 1;
   }
   .founder-photo { width: 100%; height: 100%; object-fit: cover; filter: sepia(20%) saturate(120%); }
-  .about-content { 
+  .about-content {
     background: var(--glass-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--glass-border); border-radius: 20px;
     padding: 5rem 4rem; margin-left: -5rem; z-index: 2; box-shadow: var(--glass-shadow);
   }
   .signature { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.5rem; color: var(--gold); margin-top: 2rem; }
 
-  /* CINEMATIC CONTACT FORM */
   .contact { padding: 8rem 5rem; max-width: 1000px; margin: 0 auto; }
   .contact-wrapper {
     background: var(--glass-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
@@ -191,68 +207,112 @@
     padding: 5rem; box-shadow: var(--glass-shadow); text-align: center;
   }
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; text-align: left; margin-top: 4rem; }
-  
+
   .form-group { position: relative; margin-bottom: 2.5rem; }
-  .form-control { 
-    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(58, 46, 42, 0.2); 
-    padding: 1rem 0; font-family: 'Jost', sans-serif; font-size: 1rem; color: var(--truffle); 
-    outline: none; transition: border-color 0.4s; 
+  .form-control {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(58, 46, 42, 0.2);
+    padding: 1rem 0; font-family: 'Jost', sans-serif; font-size: 1rem; color: var(--truffle);
+    outline: none; transition: border-color 0.4s;
   }
   .form-control::placeholder { color: transparent; }
-  .form-label { 
-    position: absolute; top: 1rem; left: 0; font-size: 0.9rem; color: rgba(58, 46, 42, 0.6); 
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); pointer-events: none; 
+  .form-label {
+    position: absolute; top: 1rem; left: 0; font-size: 0.9rem; color: rgba(58, 46, 42, 0.6);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); pointer-events: none;
   }
-  .form-control:focus ~ .form-label, .form-control:not(:placeholder-shown) ~ .form-label { 
-    top: -15px; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron); 
+  .form-control:focus ~ .form-label, .form-control:not(:placeholder-shown) ~ .form-label {
+    top: -15px; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron);
   }
   .form-control:focus { border-bottom-color: var(--saffron); }
   textarea.form-control { resize: none; min-height: 80px; }
 
-  .btn-submit { 
-    width: 100%; padding: 1.2rem; background: var(--truffle); color: #fff; border: none; 
-    border-radius: 40px; font-family: 'Jost', sans-serif; font-size: 0.7rem; letter-spacing: 0.25em; 
+  .btn-submit {
+    width: 100%; padding: 1.2rem; background: var(--truffle); color: #fff; border: none;
+    border-radius: 40px; font-family: 'Jost', sans-serif; font-size: 0.7rem; letter-spacing: 0.25em;
     text-transform: uppercase; cursor: pointer; transition: all 0.4s ease; margin-top: 1rem;
   }
   .btn-submit:hover { background: var(--saffron); box-shadow: 0 15px 30px rgba(200, 90, 71, 0.2); transform: translateY(-3px); }
 
-  /* FOOTER */
-  footer { 
-    border-top: 1px solid var(--glass-border); padding: 5rem 5rem 3rem; 
+  footer {
+    border-top: 1px solid var(--glass-border); padding: 5rem 5rem 3rem;
     text-align: center; background: rgba(250, 247, 242, 0.3); backdrop-filter: blur(10px);
   }
-  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; letter-spacing: 0.4em; color: var(--truffle); text-transform: uppercase; margin-bottom: 1rem; }
-  .footer-links { display: flex; justify-content: center; gap: 4rem; margin: 3rem 0; }
-  .footer-links a { color: var(--truffle); text-decoration: none; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; transition: color 0.4s; }
-  .footer-links a:hover { color: var(--saffron); }
 
-  /* ANIMATIONS */
+  .footer-logo {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+    text-decoration: none;
+  }
+
+  .footer-logo img {
+    display: block;
+    height: 96px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .footer-links { display: flex; justify-content: center; gap: 1.2rem; margin: 3rem 0; flex-wrap: wrap; }
+  .footer-links a {
+    color: var(--truffle);
+    text-decoration: none;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    background: transparent;
+    transition: color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .footer-links a:hover {
+    color: #ffffff;
+    background: rgba(200, 90, 71, 0.88);
+    box-shadow: 0 10px 24px rgba(200, 90, 71, 0.22);
+  }
+
+  .footer-links .footer-cta {
+    border: 1px solid rgba(200, 90, 71, 0.45);
+    color: var(--saffron);
+    background: rgba(200, 90, 71, 0.14);
+  }
+
+  .footer-links .footer-cta:hover {
+    color: #ffffff;
+    background: rgba(200, 90, 71, 0.96);
+    border-color: rgba(200, 90, 71, 0.96);
+  }
+
   .reveal { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1); }
   .reveal.in { opacity: 1; transform: translateY(0); }
   .d1{transition-delay:.15s} .d2{transition-delay:.3s} .d3{transition-delay:.45s}
 
-  /* ELITE MOBILE OPTIMIZATION */
   @media(max-width: 1024px) {
     nav { padding: 1.5rem 2rem; }
+    .nav-logo img { height: 54px; }
     .nav-links { display: none; }
     .hero { padding: 10rem 2rem 6rem; }
     .trust { flex-direction: column; margin-top: 2rem; gap: 1rem; }
     .products, .about, .contact { padding: 5rem 2rem; }
-    .products-grid { grid-template-columns: 1fr 1fr; }
-    .about { grid-template-columns: 1fr; gap: 3rem; }
-    .about-content { margin-left: 0; padding: 3rem 2rem; margin-top: -4rem; }
+    .products-grid, .about, .contact-grid { grid-template-columns: 1fr; }
+    .about-content { margin-left: 0; margin-top: -2rem; padding: 3rem 2rem; }
     .contact-wrapper { padding: 3rem 2rem; }
-    .contact-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .footer-links { flex-direction: column; gap: 1.5rem; }
+    .footer-logo img { height: 82px; }
   }
-  @media(max-width: 650px) {
-    .products-grid { grid-template-columns: 1fr; }
+
+  @media(max-width: 640px) {
+    .nav-logo img { height: 48px; }
     .hero-title { font-size: 3rem; }
+    .hero-sub { font-size: 1rem; }
+    .products-grid { gap: 1.5rem; }
+    .product-card { padding: 3rem 1.5rem; }
+    .footer-links { gap: 0.8rem; }
+    .footer-links a { width: 100%; }
+    .footer-logo img { height: 72px; }
   }
 </style>
 </head>
 <body>
-
 <div class="ambient-light">
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
@@ -260,7 +320,9 @@
 </div>
 
 <nav>
-  <a class="nav-logo" href="#">Safia<span>Export Grade</span></a>
+  <a class="nav-logo" href="#" aria-label="Safia home">
+    <img src="logo.png" alt="Safia Brand logo">
+  </a>
   <ul class="nav-links">
     <li><a href="#products">Collection</a></li>
     <li><a href="#about">Provenance</a></li>
@@ -292,7 +354,7 @@
     <h2 class="section-title">Afghanistan's <em>Gift to the World</em></h2>
     <p class="hero-sub">Every product is hand-selected from trusted Afghan farmers, naturally processed, and meticulously graded to preserve color, aroma, and nutritional perfection.</p>
   </div>
-  
+
   <div class="products-grid">
     <div class="product-card reveal">
       <div class="icon-wrapper">
@@ -304,7 +366,7 @@
       <h3 class="product-name">Afghan Saffron</h3>
       <p class="product-desc">Vivid crimson threads with intense aroma and unrivalled potency.</p>
     </div>
-    
+
     <div class="product-card reveal d1">
       <div class="icon-wrapper">
         <svg class="icon-svg" viewBox="0 0 24 24">
@@ -315,7 +377,7 @@
       <h3 class="product-name">Dried Figs</h3>
       <p class="product-desc">Sun-dried naturally sweet figs, harvested from ancient orchards.</p>
     </div>
-    
+
     <div class="product-card reveal d2">
       <div class="icon-wrapper">
         <svg class="icon-svg" viewBox="0 0 24 24">
@@ -326,7 +388,7 @@
       <h3 class="product-name">Wild Zeera</h3>
       <p class="product-desc">Earthy, warm, and intensely fragrant mountain-grown cumin.</p>
     </div>
-    
+
     <div class="product-card reveal">
       <div class="icon-wrapper">
         <svg class="icon-svg" viewBox="0 0 24 24">
@@ -337,7 +399,7 @@
       <h3 class="product-name">Dried Apricots</h3>
       <p class="product-desc">Unsulphured organic apricots, air-dried in high-altitude sunlight.</p>
     </div>
-    
+
     <div class="product-card reveal d1">
       <div class="icon-wrapper">
         <svg class="icon-svg" viewBox="0 0 24 24">
@@ -348,7 +410,7 @@
       <h3 class="product-name">Pine Nuts</h3>
       <p class="product-desc">Hand-gathered from Nuristan forests. Buttery and exceptionally rare.</p>
     </div>
-    
+
     <div class="product-card reveal d2">
       <div class="icon-wrapper">
         <svg class="icon-svg" viewBox="0 0 24 24">
@@ -381,7 +443,7 @@
     <span class="section-label">Global Partnerships</span>
     <h2 class="section-title">Ready to <em>Import?</em></h2>
     <p class="hero-sub">We supply importers, wholesalers, and premium retailers worldwide. Request a sample or competitive wholesale pricing below.</p>
-    
+
     <form onsubmit="event.preventDefault(); alert('Enquiry Sent Successfully!');">
       <div class="contact-grid">
         <div>
@@ -420,19 +482,20 @@
 </section>
 
 <footer>
-  <div class="footer-logo">Safia</div>
+  <a class="footer-logo" href="#" aria-label="Safia home">
+    <img src="logo.png" alt="Safia Brand logo">
+  </a>
   <p style="font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(58, 46, 42, 0.6);">Premium Afghan Dry Fruits</p>
   <div class="footer-links">
     <a href="#products">Collection</a>
     <a href="#about">Our Story</a>
     <a href="#contact">Contact</a>
-    <a href="https://wa.me/93777778575" target="_blank">WhatsApp Chat</a>
+    <a href="https://wa.me/93777778575" target="_blank" class="footer-cta">WhatsApp Chat</a>
   </div>
   <p style="font-size: 0.6rem; color: rgba(58, 46, 42, 0.4); letter-spacing: 0.1em;">© 2026 Safia Brand. Kabul, Afghanistan.</p>
 </footer>
 
 <script>
-  // Smooth scroll reveals
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -440,7 +503,7 @@
       }
     });
   }, { threshold: 0.15 });
-  
+
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 </script>
 </body>
