@@ -487,30 +487,12 @@
   }
 
   .product-media--pine {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     background: linear-gradient(145deg, rgba(255,255,255,0.75), rgba(232,213,196,0.85));
   }
 
-  .pine-art {
-    width: 82px;
-    height: 82px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: rgba(255,255,255,0.55);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
-  }
-
-  .pine-art svg {
-    width: 48px;
-    height: 48px;
-    stroke: var(--gold);
-    stroke-width: 1.2;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .product-media--pine img {
+    object-fit: cover;
+    object-position: center;
   }
 
   .product-tag {
@@ -1090,12 +1072,7 @@
 
     <a class="product-card reveal d1" href="#contact" data-product="Pine Nuts">
       <div class="product-media product-media--pine">
-        <div class="pine-art" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 22c4 0 6-6 6-12S12 2 12 2 6 4 6 10s2 12 6 12z"></path>
-            <path d="M12 2v20"></path>
-          </svg>
-        </div>
+        <img src="pinenuts.jpg" alt="Afghan pine nuts" loading="lazy">
       </div>
       <p class="product-tag">Forest Harvest</p>
       <h3 class="product-name">Pine Nuts</h3>
