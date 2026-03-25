@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Safia — Premium Afghan Dry Fruits</title>
+<title>Safia — Premium Afghan Saffron & Dry Fruits</title>
+<meta name="description" content="Safia sources premium Afghan saffron and dry fruits for importers, wholesalers, and specialty retailers worldwide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
   :root {
     --bg-base: #FAF7F2;
@@ -18,9 +23,13 @@
     --glass-bg: rgba(255, 255, 255, 0.45);
     --glass-border: rgba(255, 255, 255, 0.7);
     --glass-shadow: 0 30px 60px rgba(58, 46, 42, 0.06);
+    --focus-ring: 0 0 0 3px rgba(200, 90, 71, 0.18);
   }
 
-  html { scroll-behavior: smooth; font-size: 16px; }
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
 
   body {
     background-color: var(--bg-base);
@@ -32,18 +41,45 @@
     position: relative;
   }
 
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  a, button, input, textarea, select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 14px;
+  }
+
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--bg-base); }
   ::-webkit-scrollbar-thumb { background: var(--gold); }
 
   .ambient-light {
-    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-    z-index: -1; overflow: hidden; pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
   }
+
   .orb {
-    position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.6;
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.6;
     animation: floatOrb 20s infinite alternate ease-in-out;
   }
+
   .orb-1 { width: 60vw; height: 60vw; background: #F2E3D5; top: -10%; left: -10%; }
   .orb-2 { width: 50vw; height: 50vw; background: #FDECEB; bottom: -20%; right: -10%; animation-delay: -5s; }
   .orb-3 { width: 40vw; height: 40vw; background: #E8D5C4; top: 40%; left: 40%; animation-delay: -10s; }
@@ -54,11 +90,18 @@
   }
 
   nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.5rem 5rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.35rem 5rem;
     background: rgba(250, 247, 242, 0.6);
-    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border-bottom: 1px solid var(--glass-border);
   }
 
@@ -66,18 +109,26 @@
     text-decoration: none;
     display: inline-flex;
     align-items: center;
+    position: relative;
+    z-index: 220;
   }
 
   .nav-logo img {
-    display: block;
     height: 64px;
     width: auto;
     object-fit: contain;
   }
 
-  .nav-links { display: flex; gap: 1.2rem; list-style: none; align-items: center; }
+  .nav-links {
+    display: flex;
+    gap: 1.2rem;
+    list-style: none;
+    align-items: center;
+  }
 
-  .nav-links a {
+  .nav-links a,
+  .footer-links a,
+  .mobile-panel a {
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -87,154 +138,686 @@
     padding: 0.85rem 1.5rem;
     border-radius: 999px;
     background: transparent;
-    transition: color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
   }
 
-  .nav-links a:hover {
+  .nav-links a:hover,
+  .footer-links a:hover,
+  .mobile-panel a:hover {
     color: #ffffff;
     background: rgba(200, 90, 71, 0.88);
     box-shadow: 0 10px 24px rgba(200, 90, 71, 0.22);
+    transform: translateY(-1px);
   }
 
-  .nav-cta {
-    padding: 0.85rem 1.9rem;
+  .nav-cta,
+  .footer-cta,
+  .mobile-cta {
     border: 1px solid rgba(200, 90, 71, 0.45);
     color: var(--saffron) !important;
-    border-radius: 999px;
-    background: rgba(200, 90, 71, 0.14);
+    background: rgba(200, 90, 71, 0.14) !important;
   }
 
-  .nav-cta:hover {
+  .nav-cta:hover,
+  .footer-cta:hover,
+  .mobile-cta:hover {
     color: #ffffff !important;
-    background: rgba(200, 90, 71, 0.96);
-    border-color: rgba(200, 90, 71, 0.96);
+    background: rgba(200, 90, 71, 0.96) !important;
+    border-color: rgba(200, 90, 71, 0.96) !important;
+  }
+
+  .mobile-toggle {
+    display: none;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(58, 46, 42, 0.12);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(16px);
+    cursor: pointer;
+    position: relative;
+    z-index: 220;
+  }
+
+  .mobile-toggle span {
+    position: absolute;
+    left: 50%;
+    width: 20px;
+    height: 1.8px;
+    background: var(--truffle);
+    border-radius: 999px;
+    transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .mobile-toggle span:nth-child(1) { top: 18px; }
+  .mobile-toggle span:nth-child(2) { top: 25px; }
+  .mobile-toggle span:nth-child(3) { top: 32px; }
+
+  .mobile-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(92vw, 360px);
+    height: 100vh;
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-left: 1px solid var(--glass-border);
+    box-shadow: -20px 0 40px rgba(58, 46, 42, 0.08);
+    padding: 7rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transform: translateX(110%);
+    transition: transform 0.35s ease;
+    z-index: 210;
+  }
+
+  .mobile-panel a {
+    text-align: center;
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 46, 42, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: 205;
+  }
+
+  body.nav-open .mobile-panel {
+    transform: translateX(0);
+  }
+
+  body.nav-open .nav-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.nav-open .mobile-toggle span:nth-child(1) {
+    top: 25px;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  body.nav-open .mobile-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  body.nav-open .mobile-toggle span:nth-child(3) {
+    top: 25px;
+    transform: translateX(-50%) rotate(-45deg);
   }
 
   .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center;
-    padding: 8rem 2rem 4rem; position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
   }
+
   .hero-eyebrow {
-    font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
-    color: var(--saffron); margin-bottom: 2rem; font-weight: 500;
-    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 2rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
   }
-  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--saffron); }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--saffron);
+  }
+
   .hero-title {
-    font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 6.5rem);
-    font-weight: 300; line-height: 1; color: var(--truffle); margin-bottom: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--truffle);
+    margin-bottom: 1.5rem;
   }
-  .hero-title em { font-style: italic; color: var(--gold); }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub,
+  .section-copy,
+  .about-copy {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(58, 46, 42, 0.72);
+  }
+
   .hero-sub {
-    font-size: 1.1rem; line-height: 1.9; color: rgba(58, 46, 42, 0.7);
-    max-width: 600px; margin: 0 auto 3.5rem;
+    max-width: 720px;
+    margin: 0 auto 3rem;
   }
-  .hero-actions { display: flex; gap: 1.5rem; justify-content: center; }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.15rem 2.5rem;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s ease;
+  }
 
   .btn-primary {
-    display: inline-block; padding: 1.2rem 3rem; background: var(--truffle);
-    color: #fff; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
-    text-decoration: none; border-radius: 40px; transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    background: var(--truffle);
+    color: #fff;
     box-shadow: 0 15px 30px rgba(58, 46, 42, 0.15);
   }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(58, 46, 42, 0.25); }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(58, 46, 42, 0.25);
+  }
+
+  .btn-secondary {
+    color: var(--truffle);
+    border: 1px solid rgba(58, 46, 42, 0.12);
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-3px);
+    border-color: rgba(200, 90, 71, 0.35);
+    color: var(--saffron);
+  }
 
   .trust {
-    display: flex; justify-content: center; gap: 2rem;
-    max-width: 1200px; margin: -3rem auto 6rem; padding: 0 2rem; position: relative; z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: -3rem auto 6rem;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 10;
   }
+
   .trust-item {
-    flex: 1; text-align: center; background: var(--glass-bg);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border); border-radius: 20px;
-    padding: 2.5rem 1rem; box-shadow: var(--glass-shadow);
+    text-align: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.3rem 1rem;
+    box-shadow: var(--glass-shadow);
   }
-  .trust-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--gold); display: block; line-height: 1; margin-bottom: 0.5rem; }
-  .trust-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
 
-  .section-header { text-align: center; margin-bottom: 5rem; max-width: 700px; margin-left: auto; margin-right: auto; }
-  .section-label { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1rem; display: block; }
-  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; }
-  .section-title em { font-style: italic; color: var(--gold); }
+  .trust-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.55rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.55rem;
+  }
 
-  .products { padding: 5rem 5rem 8rem; max-width: 1400px; margin: 0 auto; }
-  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .trust-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .section-header {
+    text-align: center;
+    margin: 0 auto 4.5rem;
+    max-width: 760px;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.4rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .products {
+    padding: 5rem 5rem 8rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
 
   .product-card {
-    background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border); border-radius: 20px;
-    padding: 4rem 2.5rem; text-align: center; box-shadow: var(--glass-shadow);
-    transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.8s ease;
-    position: relative; overflow: hidden; cursor: pointer;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 1.25rem;
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    position: relative;
+    overflow: hidden;
   }
+
   .product-card::before {
-    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    content: '';
+    position: absolute;
+    inset: 0;
     background: radial-gradient(circle at 50% 0%, rgba(200, 90, 71, 0.08) 0%, transparent 70%);
-    opacity: 0; transition: opacity 0.8s ease; pointer-events: none; z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
   }
-  .product-card:hover { transform: translateY(-12px); border-color: rgba(200, 90, 71, 0.3); }
-  .product-card:hover::before { opacity: 1; }
 
-  .icon-wrapper { position: relative; width: 65px; height: 65px; margin: 0 auto 2.5rem; display: flex; align-items: center; justify-content: center; z-index: 2; }
-  .icon-svg { width: 100%; height: 100%; stroke: var(--gold); stroke-width: 1.2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), stroke 0.5s ease; }
-  .product-card:hover .icon-svg { transform: scale(1.15); stroke: var(--saffron); }
+  .product-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(200, 90, 71, 0.3);
+    box-shadow: 0 26px 50px rgba(58, 46, 42, 0.08);
+  }
 
-  .product-tag { font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1rem; position: relative; z-index: 2; }
-  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 1.2rem; position: relative; z-index: 2; }
-  .product-desc { font-size: 0.95rem; line-height: 1.8; color: rgba(58, 46, 42, 0.7); position: relative; z-index: 2; }
+  .product-card:hover::before {
+    opacity: 1;
+  }
+
+  .product-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    margin-bottom: 1.5rem;
+  }
+
+  .product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-media--pine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(255,255,255,0.75), rgba(232,213,196,0.85));
+  }
+
+  .pine-art {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.55);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+  }
+
+  .pine-art svg {
+    width: 48px;
+    height: 48px;
+    stroke: var(--gold);
+    stroke-width: 1.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .product-tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .product-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(58, 46, 42, 0.7);
+    position: relative;
+    z-index: 1;
+  }
+
+  .product-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--truffle);
+    font-weight: 500;
+  }
 
   .about {
-    padding: 8rem 5rem; max-width: 1400px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center;
+    padding: 8rem 5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: center;
   }
+
   .about-visual {
-    position: relative; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden;
-    box-shadow: 0 30px 60px rgba(58, 46, 42, 0.15); z-index: 1;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(58, 46, 42, 0.15);
+    z-index: 1;
   }
-  .founder-photo { width: 100%; height: 100%; object-fit: cover; filter: sepia(20%) saturate(120%); }
+
+  .founder-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .founder-card {
+    position: absolute;
+    left: 1.4rem;
+    bottom: 1.4rem;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.72);
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    min-width: 210px;
+  }
+
+  .founder-card strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .founder-card span {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--saffron);
+  }
+
   .about-content {
-    background: var(--glass-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-    border: 1px solid var(--glass-border); border-radius: 20px;
-    padding: 5rem 4rem; margin-left: -5rem; z-index: 2; box-shadow: var(--glass-shadow);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 4.5rem 4rem;
+    margin-left: -5rem;
+    z-index: 2;
+    box-shadow: var(--glass-shadow);
   }
-  .signature { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.5rem; color: var(--gold); margin-top: 2rem; }
 
-  .contact { padding: 8rem 5rem; max-width: 1000px; margin: 0 auto; }
+  .about-copy + .about-copy {
+    margin-top: 1.25rem;
+  }
+
+  .origin-notes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .origin-note {
+    border: 1px solid rgba(58, 46, 42, 0.08);
+    border-radius: 18px;
+    padding: 1rem 1rem 1.1rem;
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  .origin-note strong {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--saffron);
+    margin-bottom: 0.55rem;
+  }
+
+  .origin-note span {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(58, 46, 42, 0.7);
+  }
+
+  .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 2.35rem;
+    color: var(--gold);
+    margin-top: 2rem;
+  }
+
+  .signature-role {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-top: 0.45rem;
+  }
+
+  .contact {
+    padding: 8rem 5rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
   .contact-wrapper {
-    background: var(--glass-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-    border: 1px solid var(--glass-border); border-radius: 20px;
-    padding: 5rem; box-shadow: var(--glass-shadow); text-align: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 5rem;
+    box-shadow: var(--glass-shadow);
+    text-align: center;
   }
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; text-align: left; margin-top: 4rem; }
 
-  .form-group { position: relative; margin-bottom: 2.5rem; }
-  .form-control {
-    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(58, 46, 42, 0.2);
-    padding: 1rem 0; font-family: 'Jost', sans-serif; font-size: 1rem; color: var(--truffle);
-    outline: none; transition: border-color 0.4s;
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    text-align: left;
+    margin-top: 4rem;
   }
-  .form-control::placeholder { color: transparent; }
+
+  .form-group {
+    position: relative;
+    margin-bottom: 2.4rem;
+  }
+
+  .form-control,
+  .form-select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(58, 46, 42, 0.2);
+    padding: 1rem 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem;
+    color: var(--truffle);
+    outline: none;
+    transition: border-color 0.35s ease;
+    appearance: none;
+  }
+
+  .form-control::placeholder {
+    color: transparent;
+  }
+
   .form-label {
-    position: absolute; top: 1rem; left: 0; font-size: 0.9rem; color: rgba(58, 46, 42, 0.6);
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); pointer-events: none;
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    font-size: 0.9rem;
+    color: rgba(58, 46, 42, 0.6);
+    transition: all 0.35s ease;
+    pointer-events: none;
   }
-  .form-control:focus ~ .form-label, .form-control:not(:placeholder-shown) ~ .form-label {
-    top: -15px; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron);
+
+  .form-control:focus ~ .form-label,
+  .form-control:not(:placeholder-shown) ~ .form-label,
+  .form-control.has-value ~ .form-label,
+  .form-select.has-value ~ .form-label {
+    top: -15px;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--saffron);
   }
-  .form-control:focus { border-bottom-color: var(--saffron); }
-  textarea.form-control { resize: none; min-height: 80px; }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-bottom-color: var(--saffron);
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 0;
+    top: 1rem;
+    color: rgba(58, 46, 42, 0.6);
+    pointer-events: none;
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  .contact-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .btn-submit,
+  .contact-whatsapp {
+    padding: 1.2rem 1.8rem;
+    border-radius: 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    text-decoration: none;
+  }
 
   .btn-submit {
-    width: 100%; padding: 1.2rem; background: var(--truffle); color: #fff; border: none;
-    border-radius: 40px; font-family: 'Jost', sans-serif; font-size: 0.7rem; letter-spacing: 0.25em;
-    text-transform: uppercase; cursor: pointer; transition: all 0.4s ease; margin-top: 1rem;
+    border: none;
+    background: var(--truffle);
+    color: #fff;
+    min-width: 280px;
   }
-  .btn-submit:hover { background: var(--saffron); box-shadow: 0 15px 30px rgba(200, 90, 71, 0.2); transform: translateY(-3px); }
+
+  .btn-submit:hover {
+    background: var(--saffron);
+    box-shadow: 0 15px 30px rgba(200, 90, 71, 0.2);
+    transform: translateY(-3px);
+  }
+
+  .contact-whatsapp {
+    border: 1px solid rgba(58, 46, 42, 0.12);
+    color: var(--truffle);
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .contact-whatsapp:hover {
+    color: var(--saffron);
+    border-color: rgba(200, 90, 71, 0.35);
+    transform: translateY(-3px);
+  }
+
+  .form-note {
+    margin-top: 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(58, 46, 42, 0.62);
+  }
 
   footer {
-    border-top: 1px solid var(--glass-border); padding: 5rem 5rem 3rem;
-    text-align: center; background: rgba(250, 247, 242, 0.3); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--glass-border);
+    padding: 5rem 5rem 3rem;
+    text-align: center;
+    background: rgba(250, 247, 242, 0.3);
+    backdrop-filter: blur(10px);
   }
 
   .footer-logo {
@@ -246,195 +829,320 @@
   }
 
   .footer-logo img {
-    display: block;
     height: 96px;
     width: auto;
     object-fit: contain;
   }
 
-  .footer-links { display: flex; justify-content: center; gap: 1.2rem; margin: 3rem 0; flex-wrap: wrap; }
-  .footer-links a {
-    color: var(--truffle);
-    text-decoration: none;
-    font-size: 0.65rem;
-    letter-spacing: 0.25em;
+  .footer-kicker {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    font-weight: 500;
-    padding: 0.85rem 1.5rem;
-    border-radius: 999px;
-    background: transparent;
-    transition: color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-  }
-  .footer-links a:hover {
-    color: #ffffff;
-    background: rgba(200, 90, 71, 0.88);
-    box-shadow: 0 10px 24px rgba(200, 90, 71, 0.22);
+    color: rgba(58, 46, 42, 0.6);
   }
 
-  .footer-links .footer-cta {
-    border: 1px solid rgba(200, 90, 71, 0.45);
-    color: var(--saffron);
-    background: rgba(200, 90, 71, 0.14);
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
   }
 
-  .footer-links .footer-cta:hover {
-    color: #ffffff;
-    background: rgba(200, 90, 71, 0.96);
-    border-color: rgba(200, 90, 71, 0.96);
+  .footer-copy {
+    font-size: 0.6rem;
+    color: rgba(58, 46, 42, 0.45);
+    letter-spacing: 0.1em;
   }
 
-  .reveal { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1); }
-  .reveal.in { opacity: 1; transform: translateY(0); }
-  .d1{transition-delay:.15s} .d2{transition-delay:.3s} .d3{transition-delay:.45s}
-
-  @media(max-width: 1024px) {
-    nav { padding: 1.5rem 2rem; }
-    .nav-logo img { height: 54px; }
-    .nav-links { display: none; }
-    .hero { padding: 10rem 2rem 6rem; }
-    .trust { flex-direction: column; margin-top: 2rem; gap: 1rem; }
-    .products, .about, .contact { padding: 5rem 2rem; }
-    .products-grid, .about, .contact-grid { grid-template-columns: 1fr; }
-    .about-content { margin-left: 0; margin-top: -2rem; padding: 3rem 2rem; }
-    .contact-wrapper { padding: 3rem 2rem; }
-    .footer-logo img { height: 82px; }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.1s cubic-bezier(0.165, 0.84, 0.44, 1);
   }
 
-  @media(max-width: 640px) {
-    .nav-logo img { height: 48px; }
-    .hero-title { font-size: 3rem; }
-    .hero-sub { font-size: 1rem; }
-    .products-grid { gap: 1.5rem; }
-    .product-card { padding: 3rem 1.5rem; }
-    .footer-links { gap: 0.8rem; }
-    .footer-links a { width: 100%; }
-    .footer-logo img { height: 72px; }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .d1 { transition-delay: .15s; }
+  .d2 { transition-delay: .3s; }
+  .d3 { transition-delay: .45s; }
+
+  @media (max-width: 1180px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    nav {
+      padding: 1.2rem 1.5rem;
+    }
+
+    .nav-logo img {
+      height: 54px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: inline-block;
+    }
+
+    .hero {
+      padding: 9rem 1.5rem 5rem;
+    }
+
+    .trust {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 2rem;
+      gap: 1rem;
+    }
+
+    .products,
+    .about,
+    .contact,
+    footer {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    .about,
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-content {
+      margin-left: 0;
+      margin-top: -2rem;
+      padding: 3rem 2rem;
+    }
+
+    .contact-wrapper {
+      padding: 3rem 2rem;
+    }
+
+    .footer-logo img {
+      height: 82px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .products-grid,
+    .origin-notes,
+    .trust {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+    }
+
+    .hero-sub,
+    .section-copy,
+    .about-copy {
+      font-size: 1rem;
+    }
+
+    .product-card {
+      padding: 1rem;
+    }
+
+    .contact-actions {
+      flex-direction: column;
+    }
+
+    .btn-submit,
+    .contact-whatsapp {
+      width: 100%;
+    }
+
+    .footer-links {
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
   }
 </style>
 </head>
 <body>
-<div class="ambient-light">
+<div class="ambient-light" aria-hidden="true">
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
 </div>
 
+<div class="nav-overlay" id="navOverlay"></div>
+
 <nav>
   <a class="nav-logo" href="#" aria-label="Safia home">
     <img src="logo.png" alt="Safia Brand logo">
   </a>
+
   <ul class="nav-links">
     <li><a href="#products">Collection</a></li>
     <li><a href="#about">Provenance</a></li>
     <li><a href="#contact" class="nav-cta">Wholesale Enquiry</a></li>
   </ul>
+
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobilePanel">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 </nav>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#products">Collection</a>
+  <a href="#about">Provenance</a>
+  <a href="#contact" class="mobile-cta">Wholesale Enquiry</a>
+  <a href="https://wa.me/93777778575" target="_blank" rel="noopener">WhatsApp Chat</a>
+</div>
 
 <section class="hero">
   <div class="reveal">
     <div class="hero-eyebrow">Afghanistan's Finest Harvest</div>
-    <h1 class="hero-title">The World's Organic<br><em>Afghan Dry Fruits</em></h1>
-    <p class="hero-sub">From the saffron fields of Herat to the organic dry fruits of Kandahar Cultivated by nature, curated for global luxury markets.</p>
+    <h1 class="hero-title">Premium Afghan<br><em>Saffron & Dry Fruits</em></h1>
+    <p class="hero-sub">From Herat saffron fields to Kandahar orchards, Safia presents carefully selected Afghan harvests for importers, wholesalers, and premium retailers who value origin, quality, and consistency.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="#products">Explore the Collection</a>
+      <a class="btn-secondary" href="#contact">Request Wholesale Pricing</a>
     </div>
   </div>
 </section>
 
 <div class="trust">
-  <div class="trust-item reveal"><span class="trust-num">7+</span><span class="trust-label">Premium Products</span></div>
-  <div class="trust-item reveal d1"><span class="trust-num">100%</span><span class="trust-label">Naturally Sourced</span></div>
-  <div class="trust-item reveal d2"><span class="trust-num">14+</span><span class="trust-label">Export Nations</span></div>
-  <div class="trust-item reveal d3"><span class="trust-num">A+</span><span class="trust-label">Export Grade</span></div>
+  <div class="trust-item reveal"><span class="trust-num">6</span><span class="trust-label">Signature Products</span></div>
+  <div class="trust-item reveal d1"><span class="trust-num">Direct</span><span class="trust-label">Origin-Led Sourcing</span></div>
+  <div class="trust-item reveal d2"><span class="trust-num">Careful</span><span class="trust-label">Selection & Grading</span></div>
+  <div class="trust-item reveal d3"><span class="trust-num">Global</span><span class="trust-label">Wholesale Focus</span></div>
 </div>
 
 <section class="products" id="products">
   <div class="section-header reveal">
     <span class="section-label">Our Collection</span>
     <h2 class="section-title">Afghanistan's <em>Gift to the World</em></h2>
-    <p class="hero-sub">Every product is hand-selected from trusted Afghan farmers, naturally processed, and meticulously graded to preserve color, aroma, and nutritional perfection.</p>
+    <p class="section-copy">Each product is selected for appearance, aroma, and market readiness, then presented with the kind of clean, premium branding expected by specialty buyers and international partners.</p>
   </div>
 
   <div class="products-grid">
-    <div class="product-card reveal">
-      <div class="icon-wrapper">
-        <svg class="icon-svg" viewBox="0 0 24 24">
-          <path d="M12 22V12m0 0c-2-3-4-2-4-6 0-2 2-2 4 0 2-2 4-2 4 0 0 4-2 3-4 6z"/><path d="M8 12c-2 2-4 1-4-3 0-2 2-2 4 0m8 3c2 2 4 1 4-3 0-2-2-2-4 0"/>
-        </svg>
+    <a class="product-card reveal" href="#contact" data-product="Afghan Saffron">
+      <div class="product-media">
+        <img src="saffron.jpg" alt="Afghan saffron threads" loading="lazy">
       </div>
       <p class="product-tag">Most Prized</p>
       <h3 class="product-name">Afghan Saffron</h3>
-      <p class="product-desc">Vivid crimson threads with intense aroma and unrivalled potency.</p>
-    </div>
+      <p class="product-desc">Deep crimson threads selected for colour, fragrance, and premium presentation.</p>
+      <span class="product-link">Enquire now →</span>
+    </a>
 
-    <div class="product-card reveal d1">
-      <div class="icon-wrapper">
-        <svg class="icon-svg" viewBox="0 0 24 24">
-          <path d="M12 22c4.418 0 8-3.582 8-8 0-3-2.5-5.5-3.5-7.5C15 4 13 2 12 2S9 4 7.5 6.5C6.5 8.5 4 11 4 14c0 4.418 3.582 8 8 8z"/><path d="M12 12v4M9 14h6"/>
-        </svg>
+    <a class="product-card reveal d1" href="#contact" data-product="Dry Figs">
+      <div class="product-media">
+        <img src="dryfig.webp" alt="Bowl of dry figs" loading="lazy">
       </div>
       <p class="product-tag">Signature Export</p>
       <h3 class="product-name">Dry Figs</h3>
-      <p class="product-desc">Sun-dried naturally sweet figs, harvested from ancient orchards.</p>
-    </div>
+      <p class="product-desc">Naturally sweet figs with a soft texture and a refined look for retail and wholesale packs.</p>
+      <span class="product-link">Enquire now →</span>
+    </a>
 
-    <div class="product-card reveal d2">
-      <div class="icon-wrapper">
-        <svg class="icon-svg" viewBox="0 0 24 24">
-          <path d="M12 22C6 16 6 8 12 2c6 6 6 14 0 20z"/><path d="M12 2v20"/>
-        </svg>
+    <a class="product-card reveal d2" href="#contact" data-product="Afghan Shahzeera">
+      <div class="product-media">
+        <img src="cumin.jpg" alt="Afghan shahzeera in a wooden bowl" loading="lazy">
       </div>
-      <p class="product-tag">Caraway Seeds</p>
-      <h3 class="product-name">Shahzeera</h3>
-      <p class="product-desc">Earthy, warm, and intensely fragrant mountain-grown cumin.</p>
-    </div>
+      <p class="product-tag">Aromatic Seed</p>
+      <h3 class="product-name">Afghan Shahzeera</h3>
+      <p class="product-desc">Warm, fragrant, and cleanly selected for spice blenders, specialty grocers, and food distributors.</p>
+      <span class="product-link">Enquire now →</span>
+    </a>
 
-    <div class="product-card reveal">
-      <div class="icon-wrapper">
-        <svg class="icon-svg" viewBox="0 0 24 24">
-          <circle cx="12" cy="14" r="8"/><path d="M12 6c0-4 4-4 4-4s4 0 4 4-4 4-4 4"/><path d="M12 6v8"/>
-        </svg>
+    <a class="product-card reveal" href="#contact" data-product="Dry Apricots">
+      <div class="product-media">
+        <img src="apricots.webp" alt="Bowl of dry apricots" loading="lazy">
       </div>
       <p class="product-tag">Mountain Sweet</p>
       <h3 class="product-name">Dry Apricots</h3>
-      <p class="product-desc">Unsulphured organic apricots, air-dried in high-altitude sunlight.</p>
-    </div>
+      <p class="product-desc">Bright, naturally dried apricots with strong shelf appeal and dependable wholesale value.</p>
+      <span class="product-link">Enquire now →</span>
+    </a>
 
-    <div class="product-card reveal d1">
-      <div class="icon-wrapper">
-        <svg class="icon-svg" viewBox="0 0 24 24">
-          <path d="M12 22c4 0 6-6 6-12S12 2 12 2 6 4 6 10s2 12 6 12z"/><path d="M12 2v20"/>
-        </svg>
+    <a class="product-card reveal d1" href="#contact" data-product="Pine Nuts">
+      <div class="product-media product-media--pine">
+        <div class="pine-art" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 22c4 0 6-6 6-12S12 2 12 2 6 4 6 10s2 12 6 12z"></path>
+            <path d="M12 2v20"></path>
+          </svg>
+        </div>
       </div>
       <p class="product-tag">Forest Harvest</p>
       <h3 class="product-name">Pine Nuts</h3>
-      <p class="product-desc">Hand-gathered from Nuristan forests. Buttery and exceptionally rare.</p>
-    </div>
+      <p class="product-desc">A premium addition to the range, sourced for buyers looking for distinctive Afghan forest products.</p>
+      <span class="product-link">Enquire now →</span>
+    </a>
 
-    <div class="product-card reveal d2">
-      <div class="icon-wrapper">
-        <svg class="icon-svg" viewBox="0 0 24 24">
-          <circle cx="12" cy="14" r="7"/><path d="M12 7V2M8 4l4 3M16 4l-4 3"/>
-        </svg>
+    <a class="product-card reveal d2" href="#contact" data-product="Afghan Raisins">
+      <div class="product-media">
+        <img src="Raisins.jpg" alt="Mixed Afghan raisins" loading="lazy">
       </div>
-      <p class="product-tag">Golden Kishmish</p>
+      <p class="product-tag">Kandahar Selection</p>
       <h3 class="product-name">Afghan Raisins</h3>
-      <p class="product-desc">Sun-dried from Kandahar grapes. Golden, Red, Black and Green Raisins.</p>
-    </div>
+      <p class="product-desc">Golden and dark raisin varieties selected for clean finish, rich colour, and export presentation.</p>
+      <span class="product-link">Enquire now →</span>
+    </a>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="about-visual reveal">
-    <img src="11.png" alt="Saffron Texture" class="founder-photo">
+    <img src="11.png" alt="Founder of Safia Brand" class="founder-photo" loading="lazy">
+    <div class="founder-card">
+      <strong>S. Aftab</strong>
+      <span>Founder & Director</span>
+    </div>
   </div>
+
   <div class="about-content reveal d1">
     <span class="section-label">Provenance</span>
-    <h2 class="section-title">A Vision Born<br>from <em>Afghan Soil</em></h2>
-    <p class="hero-sub" style="text-align: left; margin-left: 0;">Afghanistan has long been a land of extraordinary natural abundance. Its saffron fields, fig orchards, and mountain pine forests produce some of the most treasured foods on earth.</p>
-    <p class="hero-sub" style="text-align: left; margin-left: 0;">Safia was founded to connect Afghanistan's finest produce directly with global buyers. We ensure fair trade for our farmers and uncompromising traceability for our international partners.</p>
+    <h2 class="section-title">A Brand Shaped<br>by <em>Afghan Origin</em></h2>
+    <p class="about-copy">Safia was created to present Afghan produce with more care, clarity, and pride. Instead of treating saffron and dry fruits as bulk commodities alone, the brand focuses on how they are sourced, selected, and introduced to buyers.</p>
+    <p class="about-copy">We work closely with trusted growers and supply partners to bring forward products that reflect Afghanistan's strength in flavour, colour, and natural growing conditions, while keeping the presentation suitable for modern wholesale markets.</p>
+
+    <div class="origin-notes">
+      <div class="origin-note">
+        <strong>Selected at source</strong>
+        <span>Products are chosen with attention to appearance, aroma, and consistency.</span>
+      </div>
+      <div class="origin-note">
+        <strong>Built for buyers</strong>
+        <span>Made to speak to importers, distributors, and premium food retailers.</span>
+      </div>
+    </div>
+
     <div class="signature">S. Aftab</div>
-    <p style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron); margin-top: 10px;">Founder & Director</p>
+    <p class="signature-role">Founder & Director</p>
   </div>
 </section>
 
@@ -442,9 +1150,9 @@
   <div class="contact-wrapper reveal">
     <span class="section-label">Global Partnerships</span>
     <h2 class="section-title">Ready to <em>Import?</em></h2>
-    <p class="hero-sub">We supply importers, wholesalers, and premium retailers worldwide. Request a sample or competitive wholesale pricing below.</p>
+    <p class="section-copy">Tell us what you need and the form will open WhatsApp with your enquiry details, ready to send directly to Safia.</p>
 
-    <form onsubmit="event.preventDefault(); alert('Enquiry Sent Successfully!');">
+    <form id="wholesaleForm">
       <div class="contact-grid">
         <div>
           <div class="form-group">
@@ -456,27 +1164,38 @@
             <label class="form-label" for="email">Email Address</label>
           </div>
         </div>
+
         <div>
           <div class="form-group">
             <input class="form-control" type="text" id="company" placeholder="Company">
             <label class="form-label" for="company">Company / Organization</label>
           </div>
-          <div class="form-group" style="border-bottom: 1px solid rgba(58, 46, 42, 0.2); padding-bottom: 5px;">
-            <label class="form-label" style="top: -15px; font-size: 0.65rem; letter-spacing: 0.2em; color: var(--saffron);">Product of Interest</label>
-            <select class="form-control" style="border: none; padding-top: 1.5rem; color: var(--truffle); background: transparent;">
-              <option>Full Export Range</option>
-              <option>Afghan Saffron</option>
-              <option>Dried Figs</option>
-              <option>Pine Nuts</option>
+
+          <div class="form-group select-wrap">
+            <select class="form-select has-value" id="product" aria-label="Product of interest">
+              <option value="Full Export Range">Full Export Range</option>
+              <option value="Afghan Saffron">Afghan Saffron</option>
+              <option value="Dry Figs">Dry Figs</option>
+              <option value="Afghan Shahzeera">Afghan Shahzeera</option>
+              <option value="Dry Apricots">Dry Apricots</option>
+              <option value="Pine Nuts">Pine Nuts</option>
+              <option value="Afghan Raisins">Afghan Raisins</option>
             </select>
+            <label class="form-label" for="product">Product of Interest</label>
           </div>
         </div>
       </div>
-      <div class="form-group" style="margin-top: 1rem;">
+
+      <div class="form-group" style="margin-top: 1rem; text-align: left;">
         <textarea class="form-control" id="message" placeholder="Message" required></textarea>
         <label class="form-label" for="message">Message & Requirements</label>
       </div>
-      <button type="submit" class="btn-submit">Transmit Enquiry</button>
+
+      <div class="contact-actions">
+        <button type="submit" class="btn-submit">Send via WhatsApp</button>
+        <a href="https://wa.me/93777778575" target="_blank" rel="noopener" class="contact-whatsapp">Open WhatsApp Chat</a>
+      </div>
+      <p class="form-note">This keeps the enquiry simple and real without relying on a placeholder success message or an unfinished backend form.</p>
     </form>
   </div>
 </section>
@@ -485,26 +1204,111 @@
   <a class="footer-logo" href="#" aria-label="Safia home">
     <img src="logo.png" alt="Safia Brand logo">
   </a>
-  <p style="font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(58, 46, 42, 0.6);">Premium Afghan Dry Fruits</p>
+  <p class="footer-kicker">Premium Afghan Saffron & Dry Fruits</p>
   <div class="footer-links">
     <a href="#products">Collection</a>
     <a href="#about">Our Story</a>
     <a href="#contact">Contact</a>
-    <a href="https://wa.me/93777778575" target="_blank" class="footer-cta">WhatsApp Chat</a>
+    <a href="https://wa.me/93777778575" target="_blank" rel="noopener" class="footer-cta">WhatsApp Chat</a>
   </div>
-  <p style="font-size: 0.6rem; color: rgba(58, 46, 42, 0.4); letter-spacing: 0.1em;">© 2026 Safia Brand. Kabul, Afghanistan.</p>
+  <p class="footer-copy">© 2026 Safia Brand. Kabul, Afghanistan.</p>
 </footer>
 
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('in');
       }
     });
   }, { threshold: 0.15 });
 
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  document.querySelectorAll('.reveal').forEach(function (element) {
+    observer.observe(element);
+  });
+
+  const body = document.body;
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobilePanel = document.getElementById('mobilePanel');
+  const navOverlay = document.getElementById('navOverlay');
+
+  function closeMobileNav() {
+    body.classList.remove('nav-open');
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    mobileToggle.setAttribute('aria-label', 'Open navigation');
+  }
+
+  function openMobileNav() {
+    body.classList.add('nav-open');
+    mobileToggle.setAttribute('aria-expanded', 'true');
+    mobileToggle.setAttribute('aria-label', 'Close navigation');
+  }
+
+  mobileToggle.addEventListener('click', function () {
+    if (body.classList.contains('nav-open')) {
+      closeMobileNav();
+    } else {
+      openMobileNav();
+    }
+  });
+
+  navOverlay.addEventListener('click', closeMobileNav);
+
+  mobilePanel.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMobileNav);
+  });
+
+  document.querySelectorAll('.form-control').forEach(function (field) {
+    function updateState() {
+      if (field.value.trim() !== '') {
+        field.classList.add('has-value');
+      } else {
+        field.classList.remove('has-value');
+      }
+    }
+
+    field.addEventListener('input', updateState);
+    updateState();
+  });
+
+  const productSelect = document.getElementById('product');
+
+  document.querySelectorAll('.product-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      const productName = card.getAttribute('data-product');
+      if (productName) {
+        productSelect.value = productName;
+        productSelect.classList.add('has-value');
+      }
+    });
+  });
+
+  document.getElementById('wholesaleForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const company = document.getElementById('company').value.trim();
+    const product = document.getElementById('product').value;
+    const message = document.getElementById('message').value.trim();
+
+    const whatsappMessage = [
+      'Hello Safia,',
+      '',
+      'I would like to enquire about your products.',
+      '',
+      'Name: ' + name,
+      'Email: ' + email,
+      'Company: ' + (company || 'Not provided'),
+      'Product of interest: ' + product,
+      '',
+      'Requirements:',
+      message
+    ].join('\n');
+
+    const whatsappUrl = 'https://wa.me/93777778575?text=' + encodeURIComponent(whatsappMessage);
+    window.open(whatsappUrl, '_blank');
+  });
 </script>
 </body>
 </html>
